@@ -81,7 +81,7 @@ fun ProductListScreen(onProductClick: (Int) -> Unit) {
                 CenterAlignedTopAppBar(
                     title = {
                         Text(
-                            "Elite Shop",
+                            "CartNova",
                             style = MaterialTheme.typography.headlineMedium.copy(
                                 fontWeight = FontWeight.ExtraBold,
                                 letterSpacing = 2.sp

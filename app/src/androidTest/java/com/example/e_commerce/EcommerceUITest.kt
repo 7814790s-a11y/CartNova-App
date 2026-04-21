@@ -14,7 +14,7 @@ class EcommerceUITest {
     // 1. Test if the app title is displayed
     @Test
     fun app_title_isDisplayed() {
-        composeTestRule.onNodeWithText("Elite Shop").assertIsDisplayed()
+        composeTestRule.onNodeWithText("CartNova").assertIsDisplayed()
     }
 
     // 2. Test if the Hero Banner is displayed on startup
@@ -26,9 +26,12 @@ class EcommerceUITest {
     // 3. Test if product list is scrollable
     @Test
     fun productList_isScrollable() {
-        composeTestRule.onNodeWithTag("product_grid").performTouchInput { swipeUp() }
-        // Verify we can find an item that was lower in the list
-        composeTestRule.onNodeWithText("Scented Candle", substring = true).assertExists()
+        // Use performScrollToNode to find the item automatically
+        composeTestRule.onNodeWithTag("product_grid")
+            .performScrollToNode(hasText("Scented Candle", substring = true))
+        
+        // Verify we found it
+        composeTestRule.onNodeWithText("Scented Candle", substring = true).assertIsDisplayed()
     }
 
     // 4. Test clicking a product opens details
@@ -81,7 +84,7 @@ class EcommerceUITest {
         composeTestRule.onNodeWithContentDescription("Search").performClick()
         composeTestRule.onNodeWithText("Search products...").performTextInput("Laptop")
         composeTestRule.onNodeWithContentDescription("Close Search").performClick()
-        composeTestRule.onNodeWithText("Elite Shop").assertIsDisplayed()
+        composeTestRule.onNodeWithText("CartNova").assertIsDisplayed()
         composeTestRule.onNodeWithText("Summer Sale").assertIsDisplayed()
     }
 }
